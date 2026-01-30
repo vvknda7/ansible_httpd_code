@@ -1,0 +1,23 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for http
+- name: Install the wget
+  ansible.builtin.apt:
+    name: wget
+    state: present
+- name: Install the apache https
+  ansible.builtin.apt:
+    name: apache2
+    state: present
+    update_cache: yes
+- name: Change group from root to web group
+  ansible.builtin.file:
+    path: /var/www/html
+    owner: vivek
+    group: "{{ web_group }}"
+    recurse: yes     
+- name: Copy the file ith owner and permissions
+  ansible.builtin.copy:
+    src: files/index.html
+    dest: /var/www/html
+    mode: '0644'    
