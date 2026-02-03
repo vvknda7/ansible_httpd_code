@@ -1,9 +1,0 @@
----
-- hosts: all
-  remote_user: vivek
-  become: yes
-  vars:
-    web_group: "{{ 'www-data' if ansible_os_family == 'debian' else 'www-data' }}"
-  roles: 
-    - http
-    
